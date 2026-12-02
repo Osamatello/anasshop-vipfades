@@ -16,9 +16,9 @@ export default function Barbers() {
 
   return (
     <section id="barbers" className="section-padding bg-brand-bg px-5 sm:px-8">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-16 lg:justify-center">
         {/* Photo */}
-        <div className="reveal relative isolate mx-auto w-full max-w-md lg:max-w-none">
+        <div className="reveal relative isolate mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[360px]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-brand-border">
             <img
               src="/images/anas-barber.jpeg"

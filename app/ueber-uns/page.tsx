@@ -143,14 +143,14 @@ export default function UeberUnsPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
-          <div className="relative isolate mx-auto w-full max-w-md lg:max-w-none">
+        <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-16 lg:justify-center lg:py-20">
+          <div className="relative isolate mx-auto w-full max-w-[240px] sm:max-w-[300px] lg:max-w-[360px]">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-brand-border bg-white">
               <Image
                 src="/images/about/anas-head-barber-koblenz.avif"
                 alt="Anas – Inhaber und Head Barber bei VIP FADES in Koblenz"
                 fill
-                sizes="(max-width: 1024px) 448px, 600px"
+                sizes="(max-width: 640px) 240px, 360px"
                 className="object-cover object-[55%_20%]"
                 priority
               />

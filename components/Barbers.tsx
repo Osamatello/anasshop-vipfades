@@ -1,111 +1,86 @@
 'use client';
 
 import Link from 'next/link';
-import { Check } from 'lucide-react';
-import { BARBERS, type Barber } from '@/lib/data';
+import { ArrowRight, Check } from 'lucide-react';
+import { BARBERS } from '@/lib/data';
 
-const BARBER_PHOTOS: Record<string, string> = {
-  anas: '/images/anas-barber.jpeg',
-};
+const FEATURES = [
+  'Fades & präzise Konturen',
+  'Persönliche Beratung',
+  'Premium-Grooming-Produkte',
+];
 
 export default function Barbers() {
+  const barber = BARBERS[0];
+  if (!barber) return null;
+
   return (
-    <section
-      id="barbers"
-      className="section-padding bg-brand-bg px-5 sm:px-8"
-    >
-      <div className="mx-auto max-w-6xl">
-        {/* Section heading */}
-        <div className="mb-10 text-center">
-
-          <h2 className="font-serif text-4xl font-light tracking-tight text-brand-textPrimary sm:text-5xl lg:text-6xl">
-            Der Barber hinter jedem Cut
-          </h2>
-
-          <div className="gold-divider mt-4" />
-
-          <p className="mx-auto mt-6 max-w-lg text-base font-light leading-relaxed text-brand-textPrimary/85">
-            Ein Barber. Ein Standard. Jeder Cut von Anas persönlich.
-          </p>
+    <section id="barbers" className="section-padding bg-brand-bg px-5 sm:px-8">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        {/* Photo */}
+        <div className="reveal relative isolate mx-auto w-full max-w-md lg:max-w-none">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-brand-border">
+            <img
+              src="/images/anas-barber.jpeg"
+              alt={`${barber.name} – ${barber.title} bei VIP FADES in Koblenz`}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-[55%_20%]"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+            <p className="absolute bottom-5 left-6 text-[10px] font-semibold uppercase tracking-[0.3em] text-brand-cream sm:bottom-7 sm:left-8">
+              VIP FADES · Koblenz
+            </p>
+          </div>
+          <div aria-hidden className="absolute -inset-3 -z-10 rounded-[34px] border border-brand-cream/15" />
         </div>
 
-        {/* Barber card */}
-        <div className="mx-auto max-w-xl">
-          {BARBERS.map((barber: Barber) => (
-            <BarberCard key={barber.id} barber={barber} />
-          ))}
+        {/* Text */}
+        <div className="reveal reveal-delay-1 text-center lg:text-left">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-brand-cream">
+            Der Barber hinter jedem Cut
+          </p>
+
+          <h2 className="mt-4 font-serif text-6xl font-light tracking-tight text-brand-textPrimary sm:text-7xl lg:text-8xl">
+            {barber.name}
+          </h2>
+
+          <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-brand-textPrimary/70">
+            {barber.title}
+          </p>
+
+          <div aria-hidden className="mx-auto mt-6 h-px w-12 bg-brand-cream lg:mx-0" />
+
+          <p className="mx-auto mt-6 max-w-lg text-base font-light leading-relaxed text-brand-textPrimary/85 sm:text-lg lg:mx-0">
+            Ein Barber. Ein Standard. Bei VIP FADES schneidet Anas jeden Cut persönlich.
+            Seine Spezialität: {barber.specialty}.
+          </p>
+
+          <ul className="mx-auto mt-7 inline-flex flex-col gap-3 text-left lg:mx-0">
+            {FEATURES.map((feature) => (
+              <li
+                key={feature}
+                className="flex items-center gap-3 text-sm font-light text-brand-textPrimary/85 sm:text-base"
+              >
+                <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-brand-cream/25 bg-brand-cream/5">
+                  <Check className="h-4 w-4 text-brand-cream" />
+                </span>
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-9">
+            <Link
+              href={`/booking?barber=${encodeURIComponent(barber.name.toLowerCase())}`}
+              className="inline-flex items-center gap-2 rounded-full border border-brand-cream bg-brand-cream px-8 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-brand-bg transition-colors duration-300 hover:border-brand-textPrimary hover:bg-brand-textPrimary sm:text-sm"
+            >
+              Termin bei {barber.name} buchen
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function BarberCard({ barber }: { barber: Barber }) {
-  const avatar = BARBER_PHOTOS[barber.id] ?? '/images/anas-barber.jpeg';
-
-  const features = [
-    'Fades & präzise Konturen',
-    'Persönliche Beratung',
-    'Premium-Grooming-Produkte',
-  ];
-
-  return (
-    <article className="reveal reveal-delay-2 group relative flex h-full flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-card/45 p-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-brand-cream/60 hover:shadow-[0_16px_45px_rgba(232,220,200,0.08)] sm:p-10">
-      {/* Barber identity */}
-      <div className="flex items-center gap-5 sm:gap-6">
-        <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl border border-brand-border bg-brand-bgSecondary ring-1 ring-brand-cream/20 transition-all duration-300 group-hover:border-brand-cream/40 group-hover:ring-brand-cream/30 sm:h-28 sm:w-28">
-          <img
-            src={avatar}
-            alt={`${barber.name} – Barber bei VIP FADES in Koblenz`}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </div>
-
-        <div>
-          <h3 className="font-serif text-3xl font-light text-brand-textPrimary">
-            {barber.name}
-          </h3>
-
-          <p className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-brand-cream">
-            {barber.title}
-          </p>
-        </div>
-      </div>
-
-      {/* Specialty */}
-      <p className="mt-6 text-base font-light leading-relaxed text-brand-textPrimary/85 sm:mt-7">
-        {barber.specialty}
-      </p>
-
-      {/* Features */}
-      <ul className="mt-5 space-y-3 sm:mt-6">
-        {features.map((feature) => (
-          <li
-            key={feature}
-            className="flex items-center gap-3 text-sm font-light text-brand-textPrimary/80"
-          >
-            <span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-brand-cream/25 bg-brand-cream/5">
-              <Check className="h-3.5 w-3.5 text-brand-cream" />
-            </span>
-
-            {feature}
-          </li>
-        ))}
-      </ul>
-
-      {/* Booking button */}
-      <Link
-        href={`/booking?barber=${encodeURIComponent(
-          barber.name.toLowerCase(),
-        )}`}
-        className="mt-auto pt-7 sm:pt-8"
-      >
-        <span className="flex w-full items-center justify-center rounded-full border border-brand-cream bg-brand-cream px-6 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.14em] text-brand-bg transition-all duration-300 hover:border-brand-textPrimary hover:bg-brand-textPrimary sm:text-sm">
-          Termin bei {barber.name} buchen
-        </span>
-      </Link>
-    </article>
   );
 }

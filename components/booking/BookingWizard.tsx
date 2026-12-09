@@ -18,6 +18,7 @@ import {
 import { useCatalog } from '@/components/chat/useCatalog';
 import { isBarberOff } from '@/lib/booking/barberSchedule';
 import { isOnlineBookingDay } from '@/lib/booking/onlineDays';
+import RecaptchaCheckbox, { RECAPTCHA_SITE_KEY } from '@/components/RecaptchaCheckbox';
 import { BUSINESS, type Barber } from '@/lib/data';
 import { getKoblenzDate } from '@/lib/timezone';
 import { trackEvent } from '@/lib/analytics';
@@ -115,6 +116,8 @@ export default function BookingWizard({
   const [phone, setPhone] = useState('');
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [confirmed, setConfirmed] = useState<TicketDetails | null>(null);
   const [slotsVersion, setSlotsVersion] = useState(0);
 
@@ -304,6 +307,11 @@ export default function BookingWizard({
       return;
     }
 
+    if (RECAPTCHA_SITE_KEY && !captchaToken) {
+      setFormError('Bitte bestätige „Ich bin kein Roboter“.');
+      return;
+    }
+
     setSubmitting(true);
     setFormError(null);
 
@@ -318,8 +326,11 @@ export default function BookingWizard({
           customerPhone: phone,
           bookingDate: date,
           startTime: time,
+          recaptchaToken: captchaToken,
         }),
       });
+      // A reCAPTCHA token works only once: clear the box for any next try.
+      setCaptchaReset((key) => key + 1);
       const data = (await response.json()) as {
         success?: boolean;
         error?: string;
@@ -625,6 +636,10 @@ export default function BookingWizard({
                     className="mt-1 w-full rounded-xl border border-brand-border bg-[#111214] px-4 py-3 text-base text-brand-textPrimary outline-none focus:border-[#e5d0a0]"
                   />
                 </div>
+              </div>
+
+              <div className="mt-4 flex justify-center">
+                <RecaptchaCheckbox onToken={setCaptchaToken} resetKey={captchaReset} />
               </div>
 
               <button

@@ -34,6 +34,7 @@ import {
 } from "@/lib/security/rateLimit";
 
 import { timeToMinutes } from "@/lib/booking/time";
+import { verifyRecaptcha } from "@/lib/security/recaptcha";
 
 /**
  * Create ONE booking.
@@ -154,6 +155,13 @@ export async function POST(request: NextRequest) {
 
         if (!body) {
             return badRequest("Buchungsdaten fehlen.");
+        }
+
+        if (!(await verifyRecaptcha(body.recaptchaToken, identifier))) {
+            return badRequest(
+                "Bitte bestätige „Ich bin kein Roboter“ und versuche es erneut.",
+                "recaptcha_failed"
+            );
         }
 
         const barberId = body.barberId;

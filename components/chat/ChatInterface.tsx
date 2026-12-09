@@ -8,6 +8,7 @@ import {
   X,
 } from 'lucide-react';
 
+import RecaptchaCheckbox, { RECAPTCHA_SITE_KEY } from '@/components/RecaptchaCheckbox';
 import {
   BUSINESS,
 } from '@/lib/data';
@@ -92,6 +93,8 @@ export default function ChatInterface({
 }) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [step, setStep] = useState<Step>('welcome');
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
   const [draft, setDraft] = useState<BookingDraft>({});
   const [bookingPreference, setBookingPreference] =
     useState<BookingPreference>({});
@@ -1684,6 +1687,13 @@ export default function ChatInterface({
       return;
     }
 
+    if (RECAPTCHA_SITE_KEY && !captchaToken) {
+      pushBot('Bitte bestätige unten zuerst „Ich bin kein Roboter“ und tippe dann noch einmal auf „Buchung bestätigen“.', {
+        chips: ['Buchung bestätigen', 'Zurück', 'Neu starten'],
+      });
+      return;
+    }
+
     try {
       pushBot('Perfekt. Ich reserviere deinen Termin jetzt.');
 
@@ -1701,8 +1711,11 @@ export default function ChatInterface({
           customerPhone: draft.phone,
           bookingDate: draft.date,
           startTime: draft.time,
+          recaptchaToken: captchaToken,
         }),
       });
+      // A reCAPTCHA token works only once: clear the box for any next try.
+      setCaptchaReset((key) => key + 1);
 
       const data = await response.json();
 
@@ -2264,6 +2277,13 @@ export default function ChatInterface({
             handleBack();
           }}
         />
+      )}
+
+      {/* Bot check before the booking is confirmed */}
+      {step === 'confirm' && RECAPTCHA_SITE_KEY && (
+        <div className="flex justify-center border-t border-brand-border/40 px-4 py-3">
+          <RecaptchaCheckbox onToken={setCaptchaToken} resetKey={captchaReset} />
+        </div>
       )}
 
       {/* Input */}

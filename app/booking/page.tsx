@@ -80,11 +80,11 @@ export default async function BookingPage({
                                     label="Online-Termine"
                                 >
                                     <p className="text-brand-textPrimary">
-                                        Dienstag bis Samstag, 10:00 – 19:00
+                                        Dienstag bis Samstag, 10:00–19:00 Uhr
                                     </p>
 
                                     <p className="mt-1 text-brand-cream/75">
-                                        Täglich geöffnet, 10:00 – 19:00 · auch ohne Termin
+                                        Montags ohne Termin – an allen anderen Tagen ausschließlich nach Terminvereinbarung.
                                     </p>
                                 </InfoRow>
 

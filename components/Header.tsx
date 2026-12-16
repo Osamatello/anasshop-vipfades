@@ -31,6 +31,14 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [articlesOpen, setArticlesOpen] = useState(false);
 
+  // Holiday note in the red banner; hides itself from 2 Jan 2027 (Koblenz).
+  const [showHolidayNote, setShowHolidayNote] = useState(true);
+  useEffect(() => {
+    if (Date.now() >= Date.parse('2027-01-02T00:00:00+01:00')) {
+      setShowHolidayNote(false);
+    }
+  }, []);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
 
@@ -184,7 +192,7 @@ export default function Header() {
       {pathname === '/booking' && (
         <div
           role="note"
-          className={`relative mt-3 flex h-[4.25rem] flex-col items-center justify-center gap-1 border-y border-red-500/25 bg-[#0a0808]/95 px-3 text-center backdrop-blur-xl ${open ? '-mb-5' : scrolled ? '-mb-3' : '-mb-5'}`}
+          className={`relative mt-3 flex ${showHolidayNote ? 'h-[5.5rem]' : 'h-[4.25rem]'} flex-col items-center justify-center gap-1 border-y border-red-500/25 bg-[#0a0808]/95 px-3 text-center backdrop-blur-xl ${open ? '-mb-5' : scrolled ? '-mb-3' : '-mb-5'}`}
         >
           {/* Soft red glow behind the text */}
           <div
@@ -211,6 +219,15 @@ export default function Header() {
               <span className="text-red-200/85">Einfach vorbeikommen!</span>
             </p>
           </div>
+
+          {showHolidayNote && (
+            <p className="relative mt-1 text-center text-[11px] leading-4 sm:text-xs">
+              <span className="font-semibold text-red-400">Feiertage:</span>{' '}
+              <span className="text-red-200/85">
+                24. &amp; 31.12. bis 15 Uhr · 25.12., 26.12. &amp; 1.1. geschlossen
+              </span>
+            </p>
+          )}
         </div>
       )}
 

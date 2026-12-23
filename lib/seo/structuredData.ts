@@ -1,5 +1,5 @@
 import { VIP_PACKAGE_DEFINITIONS, VIP_PACKAGE_SLUGS } from '@/lib/booking/vipPackages';
-import { BUSINESS, SERVICES } from '@/lib/data';
+import { BARBERS, BUSINESS, SERVICES } from '@/lib/data';
 import { TEMPORARY_GOOGLE_RATING } from '@/lib/reviews/manual-rating';
 
 export const SITE_URL = 'https://vip-fades.com';
@@ -24,6 +24,8 @@ export const businessStructuredData = {
       '@type': 'HairSalon',
       '@id': BUSINESS_ID,
       name: BUSINESS.name,
+      // The names used on Google and Instagram, so they resolve to one business.
+      alternateName: ['VIP Fades Barbershop', 'VIP FADES', 'VIP Fades Koblenz'],
       description: BUSINESS.description,
       url: SITE_URL,
       image: `${SITE_URL}/images/og-image.jpg`,
@@ -33,6 +35,21 @@ export const businessStructuredData = {
       priceRange: '€5–€65',
       currenciesAccepted: 'EUR',
       paymentAccepted: 'Cash',
+      knowsLanguage: ['de', 'en', 'ar'],
+      founder: {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/ueber-uns#anas`,
+        name: BARBERS[0].name,
+        jobTitle: BARBERS[0].title,
+        image: `${SITE_URL}/images/anas-barber.jpeg`,
+        worksFor: { '@id': BUSINESS_ID },
+      },
+      hasOfferCatalog: { '@id': `${SITE_URL}/leistungen#offer-catalog` },
+      potentialAction: {
+        '@type': 'ReserveAction',
+        target: `${SITE_URL}/booking`,
+        name: 'Termin online buchen',
+      },
       areaServed: {
         '@type': 'City',
         name: 'Koblenz',

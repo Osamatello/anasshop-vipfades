@@ -46,10 +46,14 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <AccordionPrimitive.Content
     ref={ref}
-    className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+    // Keep closed answers in the HTML so search and answer engines can read them.
+    forceMount
+    className="grid text-sm transition-[grid-template-rows,visibility] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] data-[state=closed]:invisible data-[state=closed]:grid-rows-[0fr] data-[state=open]:grid-rows-[1fr] motion-reduce:transition-none"
     {...props}
   >
-    <div className={cn('pb-4 pt-0', className)}>{children}</div>
+    <div className="min-h-0 overflow-hidden">
+      <div className={cn('pb-4 pt-0', className)}>{children}</div>
+    </div>
   </AccordionPrimitive.Content>
 ));
 

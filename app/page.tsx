@@ -9,6 +9,7 @@ import Statistics from '@/components/Statistics';
 import Barbers from '@/components/Barbers';
 import ClientExperiences from '@/components/ClientExperiences';
 import Contact from '@/components/Contact';
+import BarberFacts from '@/components/BarberFacts';
 import FAQ from '@/components/FAQ';
 import Footer from '@/components/Footer';
 import FloatingChat from '@/components/FloatingChat';
@@ -29,6 +30,7 @@ export default function Home() {
       <Statistics />
       <Barbers />
       <ClientExperiences />
+      <BarberFacts />
       <FAQ />
       <Contact />
       <Footer />

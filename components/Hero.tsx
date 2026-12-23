@@ -83,7 +83,7 @@ export default function Hero() {
         <div className="reveal visible flex flex-col items-center">
           {/* Main heading */}
           <h1 className="font-serif text-[2.25rem] font-medium leading-[1.2] text-brand-textPrimary sm:text-6xl sm:leading-[1.2] lg:text-7xl lg:leading-[1.2] xl:text-[5.5rem]">
-            VIP FADES BY ANAS
+            VIP FADES BY ANAS{' '}
             <br />
             Barbershop{' '}
             <em className="font-medium text-brand-cream">in Koblenz</em>
@@ -91,7 +91,7 @@ export default function Hero() {
 
           {/* Details */}
           <p className="mt-7 max-w-xl sm:mt-9 text-base font-light leading-relaxed text-brand-textPrimary sm:text-lg">
-            <strong className="font-semibold">Dein Barbershop &amp; Herrenfriseur in Koblenz.</strong>{' '}
+            <strong className="font-semibold">Dein Barber &amp; Herrenfriseur in der Koblenzer Altstadt.</strong>{' '}
             Präzise Herrenhaarschnitte, Skin Fades, Bartpflege und modernes Styling.
           </p>
 

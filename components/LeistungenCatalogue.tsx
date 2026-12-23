@@ -23,11 +23,11 @@ export default function LeistungenCatalogue() {
             VIP FADES
           </p>
           <h1 className="mt-3 font-serif text-4xl font-light tracking-tight text-brand-textPrimary sm:text-5xl lg:text-6xl">
-            Unsere Leistungen
+            Leistungen &amp; Preise
           </h1>
           <div className="gold-divider mt-4" />
           <p className="mx-auto mt-5 max-w-xl text-sm font-light leading-relaxed text-brand-textPrimary/80 sm:text-base">
-            Präzises Handwerk zu transparenten Preisen. Wähle die Behandlung, die zu deinem Stil und deiner Routine passt.
+            Vom Herrenhaarschnitt bis zur Bartpflege: alle Preise bei deinem Barber in Koblenz. Wähle die Behandlung, die zu deinem Stil und deiner Routine passt.
           </p>
         </div>
 

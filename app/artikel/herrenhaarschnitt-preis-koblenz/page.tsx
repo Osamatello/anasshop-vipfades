@@ -3,18 +3,35 @@ import ArticleTemplate, {
   buildArticleMetadata,
   type ArticleContent,
 } from '@/components/ArticleTemplate';
+import { VIP_PACKAGE_DEFINITIONS } from '@/lib/booking/vipPackages';
+import { SERVICES } from '@/lib/data';
+
+const price = (id: string) => {
+  const service = SERVICES.find((item) => item.id === id);
+  if (!service) throw new Error(`Unknown service "${id}"`);
+  return `${service.price} €`;
+};
 
 const content: ArticleContent = {
   slug: 'herrenhaarschnitt-preis-koblenz',
-  seoTitle: 'Herrenhaarschnitt Preis Koblenz: Was beeinflusst die Kosten? | VIP FADES',
+  seoTitle: `Herrenhaarschnitt Koblenz: Preise ab ${price('haircut')} | VIP FADES`,
   seoDescription:
-    'Was kostet ein Herrenhaarschnitt beim Barber in Koblenz? Welche Faktoren den Preis bestimmen – Fade, Bart, Styling, Pakete – und wo du aktuelle Preise findest.',
+    `Was kostet ein Herrenhaarschnitt in Koblenz? Bei VIP FADES ${price('haircut')}, mit Bart ${price('haircut-beard')}. Alle Barber-Preise und was sie beeinflusst.`,
   titleLine1: 'Herrenhaarschnitt in Koblenz:',
   titleLine2: 'Was beeinflusst den Preis?',
   intro:
     'Preise für einen Herrenhaarschnitt unterscheiden sich je nach Leistung deutlich. Dieser Überblick erklärt, wofür du beim Barber bezahlst und wie du das passende Angebot für dich findest.',
   breadcrumbName: 'Herrenhaarschnitt Preis Koblenz',
   sections: [
+    {
+      kind: 'text',
+      id: 'was-kostet-ein-herrenhaarschnitt',
+      heading: 'Was kostet ein Herrenhaarschnitt in Koblenz?',
+      lead: `Bei VIP FADES in der Koblenzer Altstadt kostet ein Herrenhaarschnitt ${price('haircut')}, Haarschnitt + Bart ${price('haircut-beard')} und Bart trimmen ${price('beard')}.`,
+      paragraphs: [
+        `Der Premium Haarschnitt & Styling mit Beratung und Haarwäsche kostet ${price('premium-haircut-styling')}. Die Pakete VIP EXKLUSIV und VIP KÖNIGSKLASSE kosten ${VIP_PACKAGE_DEFINITIONS['vip-exklusiv'].price} € und ${VIP_PACKAGE_DEFINITIONS['vip-koenigsklasse'].price} €. Bezahlt wird vor Ort in bar.`,
+      ],
+    },
     {
       kind: 'text',
       id: 'preis-ueberblick',
@@ -86,7 +103,7 @@ const content: ArticleContent = {
     {
       question: 'Was kostet ein Herrenhaarschnitt bei VIP FADES in Koblenz?',
       answer:
-        'Die aktuellen Preise für alle Haarschnitte, Bartleistungen und Pakete findest du auf der Leistungsseite von VIP FADES unter vip-fades.com/leistungen.',
+        `Ein Herrenhaarschnitt kostet ${price('haircut')}, Haarschnitt + Bart ${price('haircut-beard')}, Bart trimmen ${price('beard')} und der Premium Haarschnitt & Styling ${price('premium-haircut-styling')}.`,
     },
     {
       question: 'Kann ich Haarschnitt und Bart in einem Termin buchen?',

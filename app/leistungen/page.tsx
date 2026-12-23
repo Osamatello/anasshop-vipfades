@@ -4,11 +4,12 @@ import PageAtmosphere from '@/components/PageAtmosphere';
 import Footer from '@/components/Footer';
 import LeistungenContent from '@/components/LeistungenContent';
 import FloatingChat from '@/components/FloatingChat';
-import { serializeJsonLd, serviceCatalogStructuredData } from '@/lib/seo/structuredData';
+import { SITE_URL, buildBreadcrumbStructuredData, serializeJsonLd, serviceCatalogStructuredData } from '@/lib/seo/structuredData';
 
 export const metadata: Metadata = {
-  title: 'Leistungen & Preise | Barbershop Koblenz – VIP FADES BY ANAS',
-  description: 'Alle Leistungen und aktuellen Preise bei VIP FADES: VIP-Pakete, Haarschnitt, Bartpflege und Gesichtsreinigung in Koblenz.',
+  title: 'Preise: Herrenhaarschnitt & Bart | Barber Koblenz – VIP FADES',
+  description:
+    'Preise beim Barber in Koblenz: Herrenhaarschnitt 20 €, Bart trimmen 15 €, Haarschnitt + Bart 35 €, VIP-Pakete ab 45 €. Alle Leistungen von VIP FADES mit Dauer.',
   alternates: { canonical: '/leistungen' },
   openGraph: {
     title: 'Leistungen & Preise | Barbershop Koblenz – VIP FADES BY ANAS',
@@ -41,6 +42,17 @@ export default function LeistungenPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(serviceCatalogStructuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildBreadcrumbStructuredData([
+              { name: 'Startseite', url: SITE_URL },
+              { name: 'Leistungen & Preise', url: `${SITE_URL}/leistungen` },
+            ]),
+          ),
+        }}
       />
     </main>
   );

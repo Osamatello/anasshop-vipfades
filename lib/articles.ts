@@ -55,7 +55,7 @@ export const ARTICLES: ArticleSummary[] = [
     excerpt:
       'Fade, Bart, Styling oder Paket: Welche Faktoren den Preis beim Barber bestimmen und wo du die aktuellen Preise von VIP FADES findest.',
     publishedAt: '2026-11-06',
-    updatedAt: '2026-11-06',
+    updatedAt: '2026-12-23',
     readingTime: '5 Min.',
     category: 'Preise & Leistungen',
   },

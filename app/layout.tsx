@@ -24,10 +24,10 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  title: 'Barbershop Koblenz | VIP FADES BY ANAS – Herrenfriseur Altstadt',
+  title: 'Barber Koblenz – Barbershop & Herrenfriseur | VIP FADES',
 
   description:
-    'VIP FADES BY ANAS ist dein Barbershop in Koblenz für präzise Herrenhaarschnitte, Skin Fades, Bartpflege und modernes Styling. Termin online buchen.',
+    'Dein Barber in der Koblenzer Altstadt: Herrenhaarschnitt 20 €, Haarschnitt + Bart 35 €, Skin Fades und Bartpflege. 5,0 Sterne bei Google. Jetzt online buchen.',
 
   authors: [{ name: 'VIP FADES BY ANAS' }],
   creator: 'VIP FADES BY ANAS',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     locale: 'de_DE',
     url: SITE_URL,
     siteName: 'VIP FADES BY ANAS',
-    title: 'Barbershop Koblenz | VIP FADES BY ANAS – Herrenfriseur Altstadt',
+    title: 'Barber Koblenz – Barbershop & Herrenfriseur | VIP FADES',
     description:
       'Barbershop in Koblenz für Herrenhaarschnitte, Skin Fades, Bartpflege und modernes Styling. Buche deinen Termin online.',
     images: [
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: 'Barbershop Koblenz | VIP FADES BY ANAS – Herrenfriseur Altstadt',
+    title: 'Barber Koblenz – Barbershop & Herrenfriseur | VIP FADES',
     description:
       'Herrenhaarschnitte, Skin Fades, Bartpflege und modernes Styling bei VIP FADES in Koblenz.',
     images: ['/images/og-image.jpg'],

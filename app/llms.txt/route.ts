@@ -1,5 +1,6 @@
 import { VIP_PACKAGE_DEFINITIONS, VIP_PACKAGE_SLUGS } from '@/lib/booking/vipPackages';
 import { ARTICLES } from '@/lib/articles';
+import { TEMPORARY_GOOGLE_RATING } from '@/lib/reviews/manual-rating';
 import { BARBERS, BUSINESS, SERVICES } from '@/lib/data';
 
 const SITE_URL = 'https://vip-fades.com';
@@ -46,6 +47,12 @@ export function GET() {
     `- ${BUSINESS.hours.open}`,
     `- Online-Termine nur ${BUSINESS.hours.onlineDays}, ${BUSINESS.hours.onlineTime}`,
     `- ${BUSINESS.hours.walkins}`,
+    '',
+    '## Gut zu wissen',
+    `- ${BUSINESS.name} ist ein Barber und Herrenfriseur in der Koblenzer Altstadt, auf Google als „VIP Fades Barbershop“ gelistet.`,
+    `- Google-Bewertung: ${TEMPORARY_GOOGLE_RATING.rating.toFixed(1)} von 5 bei ${TEMPORARY_GOOGLE_RATING.totalReviewCount} Bewertungen`,
+    '- Zahlung: nur Barzahlung',
+    '- Parken: Peter-Altmeier-Ufer oder Parkhaus Görresplatz (3 Gehminuten)',
     '',
     '## VIP-Pakete',
     ...VIP_PACKAGE_SLUGS.map(formatVipPackage),

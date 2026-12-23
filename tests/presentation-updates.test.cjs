@@ -80,7 +80,7 @@ test('all three summaries use shared owner-verified fallback without loading tex
     for (const props of [{ compact: true }, {}, { reviewBlock: true }]) {
       const html = rating({ stats: null, status }, props);
       assert.match(html, />5\.0<\/span>/);
-      assert.match(html, />182 Google-Bewertungen<\/span>/);
+      assert.match(html, />198 Google-Bewertungen<\/span>/);
       assert.equal((html.match(/width:100%/g) || []).length, 5);
       assert.doesNotMatch(html, /role="status"|werden geladen|pending|nicht verfügbar/i);
     }

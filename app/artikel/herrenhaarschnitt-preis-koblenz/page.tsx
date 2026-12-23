@@ -4,13 +4,7 @@ import ArticleTemplate, {
   type ArticleContent,
 } from '@/components/ArticleTemplate';
 import { VIP_PACKAGE_DEFINITIONS } from '@/lib/booking/vipPackages';
-import { SERVICES } from '@/lib/data';
-
-const price = (id: string) => {
-  const service = SERVICES.find((item) => item.id === id);
-  if (!service) throw new Error(`Unknown service "${id}"`);
-  return `${service.price} €`;
-};
+import { servicePrice as price } from '@/lib/data';
 
 const content: ArticleContent = {
   slug: 'herrenhaarschnitt-preis-koblenz',

@@ -6,14 +6,14 @@ import { BUSINESS } from '@/lib/data';
 import { articleServices, serviceHref } from '@/lib/seo/serviceLinks';
 
 /** The services an article is about, plus booking and WhatsApp. */
-export default function RelatedServices({ slug }: { slug: string }) {
+export default function RelatedServices({ slug, lang = 'de' }: { slug: string; lang?: 'de' | 'en' }) {
   const services = articleServices(slug);
   if (services.length === 0) return null;
 
   return (
     <section aria-labelledby="passende-leistungen">
       <h2 id="passende-leistungen" className="font-serif text-3xl font-light text-brand-textPrimary sm:text-4xl">
-        Passende Leistungen
+        {lang === 'en' ? 'Matching services' : 'Passende Leistungen'}
       </h2>
       <ul className="mt-6 grid gap-3 sm:grid-cols-3">
         {services.map((service) => (
@@ -35,7 +35,7 @@ export default function RelatedServices({ slug }: { slug: string }) {
       </ul>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <Link href="/booking" className="font-medium text-brand-cream underline-offset-4 hover:underline">
-          Termin buchen
+          {lang === 'en' ? 'Book online' : 'Termin buchen'}
         </Link>
         <a
           href={BUSINESS.whatsappUrl}

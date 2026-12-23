@@ -24,6 +24,9 @@ const NAV_LINKS = [
   { label: 'Besuch', href: '#contact' },
 ];
 
+// The menu shows the newest articles; /artikel lists them all.
+const MENU_ARTICLES = 8;
+
 export default function Header() {
   const pathname = usePathname();
 
@@ -144,7 +147,7 @@ export default function Header() {
                 <Link href="/artikel">Alle Artikel ansehen</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-brand-border/70" />
-              {ARTICLES.map((article) => (
+              {ARTICLES.slice(0, MENU_ARTICLES).map((article) => (
                 <DropdownMenuItem
                   key={article.slug}
                   asChild
@@ -282,7 +285,7 @@ export default function Header() {
               >
                 Alle Artikel ansehen
               </Link>
-              {ARTICLES.map((article) => (
+              {ARTICLES.slice(0, MENU_ARTICLES).map((article) => (
                 <Link
                   key={article.slug}
                   href={`/artikel/${article.slug}`}

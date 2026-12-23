@@ -40,9 +40,11 @@ export default function BarberFacts() {
           <p className="mt-5 max-w-lg text-[15px] font-light leading-8 text-brand-textPrimary/75">
             Mehr dazu:{' '}
             <Link href="/artikel/skin-fade-koblenz" className={linkClass}>Skin Fade in Koblenz</Link>,{' '}
+            <Link href="/artikel/bart-trimmen-koblenz" className={linkClass}>Bart trimmen in Koblenz</Link>,{' '}
             <Link href="/artikel/herrenhaarschnitt-preis-koblenz" className={linkClass}>Preise für Herrenhaarschnitte</Link>{' '}
             und{' '}
-            <Link href="/artikel/barbershop-koblenz-altstadt-anfahrt" className={linkClass}>Anfahrt in die Altstadt</Link>.
+            <Link href="/artikel/barbershop-koblenz-altstadt-anfahrt" className={linkClass}>Anfahrt in die Altstadt</Link>.{' '}
+            <Link href="/artikel/english-speaking-barber-koblenz" lang="en" className={linkClass}>We speak English</Link>.
           </p>
         </div>
 

@@ -98,6 +98,13 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** "20 €" for running text, so articles always quote the current price. */
+export function servicePrice(id: string): string {
+  const service = SERVICES.find((item) => item.id === id);
+  if (!service) throw new Error(`Unknown service "${id}"`);
+  return `${service.price} €`;
+}
+
 export type Barber = {
   id: string;
   name: string;

@@ -8,7 +8,7 @@ import FloatingChat from '@/components/FloatingChat';
 import Header from '@/components/Header';
 import PageAtmosphere from '@/components/PageAtmosphere';
 import RelatedServices from '@/components/RelatedServices';
-import { ARTICLES, getArticleBySlug } from '@/lib/articles';
+import { getArticleBySlug, relatedArticles } from '@/lib/articles';
 import { autoLink } from '@/lib/seo/serviceLinks';
 import {
   SITE_URL,
@@ -29,6 +29,15 @@ export type ArticleSection =
       cards: Array<{ title: string; text: string }>;
     }
   | {
+      kind: 'table';
+      id: string;
+      heading: string;
+      intro?: ReactNode;
+      columns: string[];
+      rows: string[][];
+      note?: string;
+    }
+  | {
       kind: 'steps';
       id: string;
       heading: string;
@@ -38,6 +47,8 @@ export type ArticleSection =
 
 export type ArticleContent = {
   slug: string;
+  /** Language of the article text; the site around it stays German. */
+  lang?: 'de' | 'en';
   seoTitle: string;
   seoDescription: string;
   titleLine1: string;
@@ -51,8 +62,27 @@ export type ArticleContent = {
   ctaText: string;
 };
 
-function formatDate(date: string) {
-  return new Intl.DateTimeFormat('de-DE', {
+const LABELS = {
+  de: {
+    back: 'Zurück zu den Artikeln',
+    published: 'Veröffentlicht am',
+    updated: 'Aktualisiert am',
+    reading: 'Lesezeit',
+    more: 'Weiterlesen',
+    book: 'Termin buchen',
+  },
+  en: {
+    back: 'All articles',
+    published: 'Published',
+    updated: 'Updated',
+    reading: 'read',
+    more: 'More articles (in German)',
+    book: 'Book online',
+  },
+};
+
+function formatDate(date: string, lang: 'de' | 'en') {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'de-DE', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -133,6 +163,48 @@ function Section({ section }: { section: ArticleSection }) {
     );
   }
 
+  if (section.kind === 'table') {
+    return (
+      <section aria-labelledby={section.id}>
+        <h2 id={section.id} className={h2Class}>
+          {section.heading}
+        </h2>
+        {section.intro && <p className="mt-5">{section.intro}</p>}
+        <div className="mt-6 overflow-x-auto">
+          <table className="w-full text-left text-sm leading-6 sm:text-[15px]">
+            <thead>
+              <tr className="border-b border-brand-cream/40 text-brand-cream">
+                {section.columns.map((column, index) => (
+                  <th key={index} scope="col" className="py-3 pr-4 align-bottom font-medium last:pr-0">
+                    {column}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {section.rows.map((row) => (
+                <tr key={row[0]} className="border-b border-brand-border/70 align-top">
+                  {row.map((cell, index) =>
+                    index === 0 ? (
+                      <th key={index} scope="row" className="py-3 pr-4 font-medium text-brand-textPrimary">
+                        {cell}
+                      </th>
+                    ) : (
+                      <td key={index} className="py-3 pr-4 last:pr-0">
+                        {cell}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {section.note && <p className="mt-5">{section.note}</p>}
+      </section>
+    );
+  }
+
   if (section.kind === 'steps') {
     return (
       <section aria-labelledby={section.id}>
@@ -183,6 +255,8 @@ export function InlineLink({ href, children }: { href: string; children: ReactNo
 
 export default function ArticleTemplate({ content }: { content: ArticleContent }) {
   const summary = requireSummary(content.slug);
+  const lang = content.lang ?? 'de';
+  const labels = LABELS[lang];
   const articleUrl = `${SITE_URL}/artikel/${content.slug}`;
 
   const articleStructuredData = buildArticleStructuredData({
@@ -191,6 +265,7 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
     url: articleUrl,
     datePublished: summary.publishedAt,
     dateModified: summary.updatedAt,
+    inLanguage: lang === 'en' ? 'en' : 'de-DE',
   });
   const breadcrumbStructuredData = buildBreadcrumbStructuredData([
     { name: 'Startseite', url: SITE_URL },
@@ -199,7 +274,7 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
   ]);
   const faqStructuredData = buildFaqPageStructuredData(content.faq, articleUrl);
 
-  const related = ARTICLES.filter((article) => article.slug !== content.slug).slice(0, 3);
+  const related = relatedArticles(content.slug);
 
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-brand-bg text-brand-textPrimary">
@@ -208,13 +283,13 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
       <div className="relative z-10">
         <Header />
 
-        <article className="mx-auto max-w-4xl px-5 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:pt-40">
+        <article lang={lang} className="mx-auto max-w-4xl px-5 pb-20 pt-32 sm:px-8 sm:pb-24 sm:pt-36 lg:pt-40">
           <Link
             href="/artikel"
             className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-brand-textSecondary transition-colors hover:text-brand-cream"
           >
             <ArrowLeft className="h-4 w-4" />
-            Zurück zu den Artikeln
+            {labels.back}
           </Link>
 
           <header className="mt-10 border-b border-brand-border/70 pb-10 sm:mt-12 sm:pb-12">
@@ -229,11 +304,11 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
               {content.intro}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-light text-brand-textSecondary/80">
-              <span>Veröffentlicht am {formatDate(summary.publishedAt)}</span>
-              <span>Aktualisiert am {formatDate(summary.updatedAt)}</span>
+              <span>{labels.published} {formatDate(summary.publishedAt, lang)}</span>
+              <span>{labels.updated} {formatDate(summary.updatedAt, lang)}</span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock3 className="h-3.5 w-3.5" />
-                {summary.readingTime} Lesezeit
+                {summary.readingTime} {labels.reading}
               </span>
             </div>
           </header>
@@ -261,11 +336,11 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
             </section>,
             ])}
 
-            <RelatedServices slug={content.slug} />
+            <RelatedServices slug={content.slug} lang={lang} />
 
             <section aria-labelledby="weiterlesen">
               <h2 id="weiterlesen" className={h2Class}>
-                Weiterlesen
+                {labels.more}
               </h2>
               <ul className="mt-5 space-y-3">
                 {related.map((article) => (
@@ -288,7 +363,7 @@ export default function ArticleTemplate({ content }: { content: ArticleContent }
                 href="/booking"
                 className="mt-6 inline-flex items-center gap-2 rounded-full border border-brand-cream bg-brand-cream px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-bg transition-colors hover:bg-brand-textPrimary"
               >
-                Termin buchen
+                {labels.book}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </section>

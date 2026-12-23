@@ -43,6 +43,16 @@ export const REVIEW_TERMS: LinkTerm[] = [
 
 /** 2–3 services that fit each article, shown at its end. */
 export const ARTICLE_SERVICES: Record<string, string[]> = {
+  'english-speaking-barber-koblenz': ['haircut', 'haircut-beard', 'beard'],
+  'bart-trimmen-koblenz': ['beard', 'haircut-beard', 'facial'],
+  'low-taper-fade': ['haircut', 'premium-haircut-styling', 'haircut-beard'],
+  'buzz-cut': ['haircut', 'haircut-beard', 'beard'],
+  'french-crop': ['haircut', 'premium-haircut-styling', 'haircut-beard'],
+  'mullet-herren': ['haircut', 'premium-haircut-styling', 'haircut-beard'],
+  'haarschnitt-geheimratsecken': ['haircut', 'haircut-beard', 'beard'],
+  'haarlaengen-mm-tabelle': ['haircut', 'premium-haircut-styling', 'beard'],
+  'barber-oder-friseur': ['haircut', 'haircut-beard', 'beard'],
+  'trinkgeld-barber': ['haircut', 'haircut-beard', 'premium-haircut-styling'],
   'barber-koblenz-ohne-termin': ['haircut', 'haircut-beard', 'beard'],
   'barbershop-koblenz-altstadt-anfahrt': ['haircut', 'haircut-beard', 'premium-haircut-styling'],
   'barber-koblenz': ['haircut', 'haircut-beard', 'beard'],

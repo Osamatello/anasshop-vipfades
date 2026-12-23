@@ -170,12 +170,14 @@ export function buildArticleStructuredData({
   url,
   datePublished,
   dateModified,
+  inLanguage = 'de-DE',
 }: {
   title: string;
   description: string;
   url: string;
   datePublished: string;
   dateModified: string;
+  inLanguage?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -185,7 +187,7 @@ export function buildArticleStructuredData({
     description,
     url,
     mainEntityOfPage: url,
-    inLanguage: 'de-DE',
+    inLanguage,
     datePublished,
     dateModified,
     author: {

@@ -10,6 +10,106 @@ export type ArticleSummary = {
 
 export const ARTICLES: ArticleSummary[] = [
   {
+    slug: 'english-speaking-barber-koblenz',
+    title: 'English-speaking barber in Koblenz: Prices, booking & directions',
+    excerpt:
+      'Where to get a haircut in English in Koblenz, what it costs, how to book and the German words that help at any barber.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'English',
+  },
+  {
+    slug: 'bart-trimmen-koblenz',
+    title: 'Bart trimmen in Koblenz: Ablauf, Preis & passende Form',
+    excerpt:
+      'Was ein Bart-Trim kostet, wie er abläuft, welche Bartform zu deinem Gesicht passt und wo die Halslinie sitzen sollte.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Bartpflege',
+  },
+  {
+    slug: 'low-taper-fade',
+    title: 'Low Taper Fade: Was ist das und wem steht er?',
+    excerpt:
+      'Nur Schläfen und Nacken, die Seiten bleiben voll: So unterscheidet sich der Low Taper Fade vom Low Fade.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Haarschnitt & Fade',
+  },
+  {
+    slug: 'buzz-cut',
+    title: 'Buzz Cut: Welche Länge passt zu dir?',
+    excerpt:
+      'Von 1 bis 12 Millimeter: Wie die Längen wirken, wem ein Buzz Cut steht und welcher Fade dazu passt.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Haarschnitt & Fade',
+  },
+  {
+    slug: 'french-crop',
+    title: 'French Crop: Kurz, mit Struktur und schnell gestylt',
+    excerpt:
+      'French Crop, Textured Crop oder Caesar Cut: die Unterschiede, passende Fades und Styling in zwei Minuten.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Haarschnitt & Styling',
+  },
+  {
+    slug: 'mullet-herren',
+    title: 'Moderner Mullet: Varianten, Styling & Übergangszeit',
+    excerpt:
+      'Burst Fade, Taper oder Mod Cut: Welche Mullet-Variante zu dir passt und wie du ihn richtig wachsen lässt.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Haarschnitt & Styling',
+  },
+  {
+    slug: 'haarschnitt-geheimratsecken',
+    title: 'Geheimratsecken? Diese Haarschnitte funktionieren',
+    excerpt:
+      'Sechs Schnitte für zurückweichenden Haaransatz und dünnes Haar, dazu die Fehler, die du vermeiden solltest.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Haarschnitt & Styling',
+  },
+  {
+    slug: 'haarlaengen-mm-tabelle',
+    title: 'Haarlängen in Millimetern: Tabelle für deinen Barber-Termin',
+    excerpt:
+      'Aufsatz-Nummern, Millimeter und Wirkung in einer Tabelle, plus Sätze, die jeder Barber versteht.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Barber Wissen',
+  },
+  {
+    slug: 'barber-oder-friseur',
+    title: 'Barber, Barbier oder Friseur: Was ist der Unterschied?',
+    excerpt:
+      'Wer schneidet was, woher die Begriffe kommen und ob auch Frauen zum Barber gehen können.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Barber Wissen',
+  },
+  {
+    slug: 'trinkgeld-barber',
+    title: 'Trinkgeld beim Barber: Wie viel ist üblich?',
+    excerpt:
+      '5 bis 10 Prozent, aufrunden oder gar nichts? Eine Orientierung mit Tabelle für typische Barber-Preise.',
+    publishedAt: '2026-12-23',
+    updatedAt: '2026-12-23',
+    readingTime: '4 Min.',
+    category: 'Barber Wissen',
+  },
+  {
     slug: 'barber-koblenz-ohne-termin',
     title: 'Barber in Koblenz ohne Termin: So klappt dein Walk-in',
     excerpt:
@@ -130,6 +230,20 @@ export const ARTICLES: ArticleSummary[] = [
     category: 'Bartpflege',
   },
 ];
+
+/**
+ * Further reading: same category first, then the rest, starting after the
+ * article itself. Every article is linked from others this way, not just the newest.
+ */
+export function relatedArticles(slug: string, count = 3) {
+  const index = ARTICLES.findIndex((article) => article.slug === slug);
+  const others = [...ARTICLES.slice(index + 1), ...ARTICLES.slice(0, Math.max(index, 0))];
+  const category = ARTICLES[index]?.category;
+  return [
+    ...others.filter((article) => article.category === category),
+    ...others.filter((article) => article.category !== category),
+  ].slice(0, count);
+}
 
 export function getArticleBySlug(slug: string) {
   return ARTICLES.find((article) => article.slug === slug);
